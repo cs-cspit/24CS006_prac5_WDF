@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Pagination</title>
+  <style>
+    
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+    #student-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .student-card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      padding: 20px;
+      width: 250px;
+      text-align: center;
+    }
+    .student-card h1 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .student-card h3 {
+      margin: 5px 0;
+      color: #555;
+    }
+    .pagination-buttons {
+      text-align: center;
+    }
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="student-container"></div>
+  <div class="pagination-buttons">
+    <button id="prev-Button">Previous</button>
+    <button id="next-Button">Next</button>
+  </div>
+
+  <script>
+    const StudentJSON = `[
+      {"Name" : "Yashvi" ,"Dept" : "CSE" , "Year" : "2025"},
+      {"Name" : "Hirva" ,"Dept" : "CSE" , "Year" : "2025"},
+      {"Name" : "Smit" ,"Dept" : "CSE" , "Year" : "2025"},
+      {"Name" : "Preet" ,"Dept" : "CSE" , "Year" : "2025"},
+      {"Name" : "Zalak" ,"Dept" : "CSE" , "Year" : "2025"},
+      {"Name" : "Palak" ,"Dept" : "CSE" , "Year" : "2025"},
+      {"Name" : "Zeel" ,"Dept" : "CSE" , "Year" : "2025"},
+      {"Name" : "Mahek" ,"Dept" : "CSE" , "Year" : "2025"},
+      {"Name" : "Priya" ,"Dept" : "CSE" , "Year" : "2025"}
+    ]`;
+
+    const students = JSON.parse(StudentJSON);
+
+    const studentContainer = document.getElementById('student-container');
+    const prevButton = document.getElementById('prev-Button');
+    const nextButton = document.getElementById('next-Button');
+
+    let currentPage = 1;
+    const perPage = 2;
+
+    function pagination(array, page, perpage) {
+      const start = (page - 1) * perpage;
+      return array.slice(start, start + perpage);
+    }
+
+    function cardContainer(student) {
+      const card = document.createElement('div');
+      card.className = 'student-card';
+      card.innerHTML = `
+        <h1>${student.Name}</h1>
+        <h3>Department: ${student.Dept}</h3>
+        <h3>Year: ${student.Year}</h3>
+      `;
+      return card;
+    }
+
+    function studentRender(data) {
+      studentContainer.innerHTML = '';
+      data.forEach(student => {
+        const card = cardContainer(student);
+        studentContainer.appendChild(card);
+      });
+    }
+
+    function renderPage() {
+      const paggedData = pagination(students, currentPage, perPage);
+      studentRender(paggedData);
+      prevButton.disabled = currentPage === 1;
+      nextButton.disabled = currentPage * perPage >= students.length;
+    }
+
+    nextButton.addEventListener('click', () => {
+      if (currentPage * perPage < students.length) {
+        currentPage++;
+        renderPage();
+      }
+    });
+
+    prevButton.addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderPage();
+      }
+    });
+
+    renderPage();
+  </script>
+
+</body>
+</html>
